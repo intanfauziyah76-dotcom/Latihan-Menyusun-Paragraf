@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latihan Menyusun Paragraf Narasi</title>
+  <style>
+    :root{
+      --bg1:#f6f7ff;
+      --bg2:#fff7f0;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+
+      --yellow:#fff3a0;   /* Orientasi */
+      --pink:#ffd1e8;     /* Komplikasi */
+      --green:#c9f7c9;    /* Resolusi */
+      --red:#ffb3b3;      /* Salah */
+
+      --accent:#4f46e5;
+      --accent2:#22c55e;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(900px 600px at 20% 10%, var(--bg2) 0%, transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, var(--bg1) 0%, transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding:18px;
+      overflow:hidden;
+    }
+
+    .app{
+      max-width: 1100px;
+      margin: 0 auto;
+      height: calc(100vh - 36px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .topbar{
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px 16px;
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .title{display:flex;flex-direction:column;gap:4px;}
+    .title h1{margin:0;font-size:18px;letter-spacing:.2px;}
+    .title p{margin:0;font-size:13px;color:var(--muted);}
+
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid var(--line);
+      padding:8px 10px;border-radius:999px;background:#fff;
+      font-size:12px;color:var(--muted);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 6px rgba(79,70,229,.12);}
+
+    .steps{display:flex;gap:8px;flex-wrap:wrap;}
+    .step{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:8px 10px;
+      border-radius:12px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .step .num{
+      width:18px;height:18px;border-radius:8px;
+      display:grid;place-items:center;
+      background:#f1f5f9;color:#334155;font-weight:800;
+      font-size:12px;
+    }
+    .step.active{
+      border-color: rgba(79,70,229,.35);
+      box-shadow: 0 0 0 4px rgba(79,70,229,.12);
+      color:var(--ink);
+    }
+    .step.active .num{background: rgba(79,70,229,.12);color: var(--accent);}
+    .step.done .num{background: rgba(34,197,94,.15);color:#15803d;}
+
+    .main{flex:1;display:flex;gap:12px;min-height:0;}
+    .panel{
+      flex:1;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+    }
+    .panelHeader{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .panelHeader h2{margin:0;font-size:16px;}
+    .panelHeader .sub{margin:4px 0 0 0;font-size:13px;color:var(--muted);}
+
+    .panelBody{padding:14px 16px;overflow:auto;min-height:0;}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    input[type="text"]{
+      padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+      font-size:14px;min-width:260px;background:#fff;outline:none;
+    }
+    input[type="text"]:focus{border-color: rgba(79,70,229,.45);box-shadow: 0 0 0 4px rgba(79,70,229,.12);}
+    button{
+      padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+      background: var(--accent);color:#fff;font-size:14px;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      transition: transform .04s ease;
+      user-select:none;
+    }
+    button:active{transform: translateY(1px);}
+    button.secondary{background:#fff;color: var(--ink);}
+    button.green{background: var(--accent2);border-color: rgba(34,197,94,.35);}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+    .mini{font-size:12px;padding:8px 10px;border-radius:12px;}
+
+    .grid2{display:grid;grid-template-columns: 1.05fr .95fr;gap:12px;}
+    @media (max-width: 900px){
+      body{overflow:auto;}
+      .app{height:auto;}
+      .main{flex-direction:column;}
+      .grid2{grid-template-columns:1fr;}
+    }
+
+    .bank{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(241,245,249,.55);
+      padding:12px;
+    }
+    .bankTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+    .bankTitle b{font-size:13px;}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;font-size:12px;
+      border:1px solid var(--line);background:#fff;color:var(--muted);
+    }
+    .para{
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      padding:10px;margin-top:10px;
+    }
+    .paraHead{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+    .letter{
+      width:28px;height:28px;border-radius:10px;
+      display:grid;place-items:center;
+      background: rgba(79,70,229,.10);
+      color: var(--accent);
+      font-weight:900;
+    }
+    .paraText{
+      color:#334155;font-size:13px;line-height:1.5;white-space:pre-wrap;
+    }
+
+    .solve{
+      border:1px dashed #cbd5e1;border-radius:16px;
+      background: rgba(255,255,255,.75);padding:12px;
+    }
+    select{
+      width:100%;
+      padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+      background:#fff;font-size:14px;outline:none;
+    }
+    select:focus{border-color: rgba(79,70,229,.45);box-shadow: 0 0 0 4px rgba(79,70,229,.12);}
+    .slot{
+      margin-top:10px;border:1px solid var(--line);border-radius:14px;
+      padding:10px;background:#fff;
+    }
+    .slotTitle{margin:0 0 6px 0;font-weight:900;font-size:13px;}
+    .slotText{margin:0;color:#334155;font-size:13px;white-space:pre-wrap;line-height:1.5;min-height:54px;}
+
+    .ok-orientasi{background:var(--yellow);}
+    .ok-komplikasi{background:var(--pink);}
+    .ok-resolusi{background:var(--green);}
+    .wrong{background:var(--red);}
+
+    .callout{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fff;
+      padding:12px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .answerKey{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;margin-top:10px;
+    }
+    @media (max-width: 900px){ .answerKey{grid-template-columns:1fr;} }
+    .keyBox{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;}
+    .keyBox b{font-size:13px;}
+    .divider{height:1px;background:var(--line);margin:10px 0;}
+
+    .statusbar{
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px 14px;
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .statusText{color:var(--muted);font-size:13px;line-height:1.4;}
+    .rightMeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .metaBox{border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:12px;font-size:12px;color:var(--muted);white-space:nowrap;}
+    .hidden{display:none !important;}
+    .linkish{color:var(--accent);font-weight:800;}
+    .attemptPill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted);}
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">
+        <h1>Latihan Menyusun Paragraf Narasi</h1>
+        <p>Orientasi → Komplikasi → Resolusi</p>
+      </div>
+
+      <div class="steps">
+        <div class="step active" id="step1"><span class="num">1</span> Nama</div>
+        <div class="step" id="step2"><span class="num">2</span> Contoh</div>
+        <div class="step" id="step3"><span class="num">3</span> Soal 1</div>
+        <div class="step" id="step4"><span class="num">4</span> Soal 2</div>
+        <div class="step" id="step5"><span class="num">5</span> Simpan</div>
+      </div>
+
+      <div class="badge"><span class="dot"></span><span id="badgeName">Belum mulai</span></div>
+    </div>
+
+    <div class="main">
+      <div class="panel">
+        <div class="panelHeader">
+          <div>
+            <h2 id="panelTitle">1) Masukkan Nama</h2>
+            <p class="sub" id="panelSub">Tulis nama, lalu klik Mulai Latihan.</p>
+          </div>
+          <div class="row">
+            <button class="secondary mini" id="btnPrev" disabled>← Prev</button>
+            <button class="mini" id="btnNext" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div class="panelBody">
+          <!-- PAGE 1 -->
+          <section id="page1">
+            <div class="callout">
+              <b>Siap latihan?</b><br/>
+              Isi nama dulu, lalu klik <b>Mulai Latihan</b>.
+            </div>
+            <div style="height:12px"></div>
+            <div class="row">
+              <label>
+                <b>Nama siswa</b><br/>
+                <input id="nama" type="text" placeholder="Contoh: Siti" />
+              </label>
+              <button id="btnMulai">Mulai Latihan</button>
+            </div>
+          </section>
+
+          <!-- PAGE 2 -->
+          <section id="page2" class="hidden">
+            <div class="callout">
+              <b>Aturan Main</b>
+              <ol style="margin:8px 0 0 18px;padding:0;">
+                <li>Lihatlah contoh soal.</li>
+                <li>Susunlah paragraf acak menjadi urutan yang benar.</li>
+                <li>Kalau salah, bagian yang salah akan berwarna merah, dan kamu diminta susun ulang.</li>
+                <li>Kalau sudah benar semua, klik simpan jawaban / download PDF.</li>
+              </ol>
+              <div class="divider"></div>
+              <b>Warna benar:</b> Orientasi = <span class="linkish">kuning</span>, Komplikasi = <span class="linkish">pink</span>, Resolusi = <span class="linkish">hijau</span>.
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="grid2">
+              <div class="bank" id="contohBank">
+                <div class="bankTitle">
+                  <b>Contoh: Bank Paragraf</b>
+                  <span class="chip">Pilihan: 1 / 2 / 3</span>
+                </div>
+              </div>
+
+              <div class="solve">
+                <b>Jawaban Contoh (Urutan Benar)</b>
+                <div class="answerKey" id="contohJawaban"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 3 -->
+          <section id="page3" class="hidden">
+            <div class="grid2">
+              <div class="bank" id="bankRina">
+                <div class="bankTitle">
+                  <b>Soal 1: Rina — Bank Paragraf</b>
+                  <span class="chip">Pilihan: 1 / 2 / 3</span>
+                </div>
+              </div>
+
+              <div class="solve">
+                <div class="row" style="justify-content:space-between;">
+                  <b>Susun Soal 1</b>
+                  <span class="attemptPill">Percobaan: <b id="attemptRinaLocal">0</b></span>
+                </div>
+
+                <div style="height:10px"></div>
+
+                <div class="row" style="gap:12px;">
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Orientasi</b></label>
+                    <select id="rinaO" disabled><option value="">Pilih</option></select>
+                  </div>
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Komplikasi</b></label>
+                    <select id="rinaK" disabled><option value="">Pilih</option></select>
+                  </div>
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Resolusi</b></label>
+                    <select id="rinaR" disabled><option value="">Pilih</option></select>
+                  </div>
+                </div>
+
+                <div class="slot" id="rinaSlotO"><p class="slotTitle">Orientasi</p><p class="slotText" id="rinaPrevO"></p></div>
+                <div class="slot" id="rinaSlotK"><p class="slotTitle">Komplikasi</p><p class="slotText" id="rinaPrevK"></p></div>
+                <div class="slot" id="rinaSlotR"><p class="slotTitle">Resolusi</p><p class="slotText" id="rinaPrevR"></p></div>
+
+                <div class="row" style="margin-top:12px;">
+                  <button class="mini" id="btnCekRina" disabled>✅ Cek Soal 1</button>
+                  <button class="secondary mini" id="btnUlangRina" disabled>🔁 Susun Ulang</button>
+                  <span class="muted" id="rinaStatus"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 4 -->
+          <section id="page4" class="hidden">
+            <div class="grid2">
+              <div class="bank" id="bankDika">
+                <div class="bankTitle">
+                  <b>Soal 2: Dika — Bank Paragraf</b>
+                  <span class="chip">Pilihan: 1 / 2 / 3</span>
+                </div>
+              </div>
+
+              <div class="solve">
+                <div class="row" style="justify-content:space-between;">
+                  <b>Susun Soal 2</b>
+                  <span class="attemptPill">Percobaan: <b id="attemptDikaLocal">0</b></span>
+                </div>
+
+                <div style="height:10px"></div>
+
+                <div class="row" style="gap:12px;">
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Orientasi</b></label>
+                    <select id="dikaO" disabled><option value="">Pilih</option></select>
+                  </div>
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Komplikasi</b></label>
+                    <select id="dikaK" disabled><option value="">Pilih</option></select>
+                  </div>
+                  <div style="flex:1;min-width:200px;">
+                    <label><b>Resolusi</b></label>
+                    <select id="dikaR" disabled><option value="">Pilih</option></select>
+                  </div>
+                </div>
+
+                <div class="slot" id="dikaSlotO"><p class="slotTitle">Orientasi</p><p class="slotText" id="dikaPrevO"></p></div>
+                <div class="slot" id="dikaSlotK"><p class="slotTitle">Komplikasi</p><p class="slotText" id="dikaPrevK"></p></div>
+                <div class="slot" id="dikaSlotR"><p class="slotTitle">Resolusi</p><p class="slotText" id="dikaPrevR"></p></div>
+
+                <div class="row" style="margin-top:12px;">
+                  <button class="mini" id="btnCekDika" disabled>✅ Cek Soal 2</button>
+                  <button class="secondary mini" id="btnUlangDika" disabled>🔁 Susun Ulang</button>
+                  <span class="muted" id="dikaStatus"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 5 -->
+          <section id="page5" class="hidden">
+            <div class="callout">
+              <b>Terakhir</b><br/>
+              Kalau Soal 1 dan Soal 2 sudah benar, tombol <b>Download PDF</b> akan aktif.
+              Tombol <b>Simpan Jawaban</b> aktif kalau link Web App sudah diisi guru.
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="row">
+              <button class="green" id="btnSimpan" disabled>💾 Simpan Jawaban</button>
+              <button class="secondary mini" id="btnDownload" disabled>⬇️ Download PDF</button>
+              <span class="muted" id="saveHint">Selesaikan kedua soal terlebih dulu.</span>
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div class="callout hidden" id="saveResultBox">
+              <b>Hasil tersimpan</b>
+              <div class="divider"></div>
+              <div id="saveResultText" class="paraText"></div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="callout">
+              <b>Ringkasan</b>
+              <div class="divider"></div>
+              <div class="row">
+                <div class="metaBox">Soal 1: <b id="sumRina">Belum dicek</b> · Percobaan: <b id="sumTryRina">0</b></div>
+                <div class="metaBox">Soal 2: <b id="sumDika">Belum dicek</b> · Percobaan: <b id="sumTryDika">0</b></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <div class="statusText" id="statusText">Isi nama lalu klik “Mulai Latihan”.</div>
+      <div class="rightMeta">
+        <div class="metaBox">Percobaan Soal 1: <b id="attemptRina">0</b></div>
+        <div class="metaBox">Percobaan Soal 2: <b id="attemptDika">0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF generator (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+  /*******************************************************
+   * KONFIG SIMPAN KE DRIVE (Google Apps Script Web App)
+   *******************************************************/
+  const APPS_SCRIPT_WEB_APP_URL = "PASTE_URL_WEB_APP_DI_SINI"; // <-- GANTI INI
+
+  const LABELS = ["1", "2", "3"];
+
+  const contoh = {
+    bank: [
+      { key:"1", text:"Suatu sore, Siti ingin bermain sepeda bersama sepupunya. Namun, ban sepeda Siti tiba-tiba kempis. Siti merasa sedih karena tidak bisa ikut bermain. Sepupunya juga bingung harus berbuat apa. Mereka takut liburan jadi tidak menyenangkan." },
+      { key:"2", text:"Saat liburan sekolah tiba, Siti pergi berlibur ke rumah nenek di desa. Ia berangkat bersama ayah dan ibunya pada pagi hari. Perjalanan terasa menyenangkan karena Siti melihat pemandangan sawah dan gunung. Setibanya di desa, nenek menyambut Siti dengan senyum hangat. Siti merasa sangat senang bisa menghabiskan liburan di sana." },
+      { key:"3", text:"Nenek membantu Siti memompa ban sepeda yang kempis. Setelah itu, ayah memeriksa sepeda agar aman digunakan. Siti kembali bersemangat dan mengajak sepupunya bermain. Mereka bersepeda mengelilingi desa dengan gembira. Liburan Siti pun terasa menyenangkan dan penuh kenangan indah." }
+    ],
+    answer: { O:"2", K:"1", R:"3" }
+  };
+
+  const soalRina = {
+    bank: [
+      { key:"1", text:"Rina mengajak teman-temannya untuk bekerja bersama dengan baik. Budi pun memberi semangat agar semua tidak menyerah. Akhirnya, semua murid ikut membersihkan kelas dengan gembira. Kelas mereka menjadi rapi dan bersih tepat waktu. Pada akhirnya, kelas Rina menang lomba dan mereka merasa bangga." },
+      { key:"2", text:"Pada suatu pagi yang cerah, Rina pergi ke sekolah bersama sahabatnya, Budi. Mereka berjalan sambil tertawa dan membawa bekal dari rumah. Di sekolah, guru mengumumkan akan ada lomba kebersihan kelas. Semua murid terlihat senang dan bersemangat mendengarnya. Rina dan Budi ingin kelas mereka menjadi yang paling bersih." },
+      { key:"3", text:"Saat mulai membersihkan kelas, Rina melihat banyak sampah di sudut ruangan. Budi merasa lelah karena harus menyapu lantai sendirian. Beberapa teman malah asyik bermain dan tidak membantu. Hal itu membuat Rina sedikit sedih dan khawatir kelas mereka kalah. Waktu lomba semakin dekat dan pekerjaan belum selesai." }
+    ],
+    correctByText: {
+      O: "Pada suatu pagi yang cerah, Rina pergi ke sekolah bersama sahabatnya, Budi. Mereka berjalan sambil tertawa dan membawa bekal dari rumah. Di sekolah, guru mengumumkan akan ada lomba kebersihan kelas. Semua murid terlihat senang dan bersemangat mendengarnya. Rina dan Budi ingin kelas mereka menjadi yang paling bersih.",
+      K: "Saat mulai membersihkan kelas, Rina melihat banyak sampah di sudut ruangan. Budi merasa lelah karena harus menyapu lantai sendirian. Beberapa teman malah asyik bermain dan tidak membantu. Hal itu membuat Rina sedikit sedih dan khawatir kelas mereka kalah. Waktu lomba semakin dekat dan pekerjaan belum selesai.",
+      R: "Rina mengajak teman-temannya untuk bekerja bersama dengan baik. Budi pun memberi semangat agar semua tidak menyerah. Akhirnya, semua murid ikut membersihkan kelas dengan gembira. Kelas mereka menjadi rapi dan bersih tepat waktu. Pada akhirnya, kelas Rina menang lomba dan mereka merasa bangga."
+    }
+  };
+
+  const soalDika = {
+    bank: [
+      { key:"1", text:"Saat kerja kelompok dimulai, kelompok Dika kesulitan membagi tugas. Beberapa teman ingin mengerjakan bagian yang sama. Ada juga teman yang tidak mau bekerja dan hanya diam saja. Hal itu membuat Dika bingung dan sedikit kesal. Waktu mengerjakan tugas semakin sedikit." },
+      { key:"2", text:"Dika mengajak teman-temannya untuk berbicara dengan baik. Ia membagi tugas agar semua mendapat bagian yang adil. Teman-temannya setuju dan mulai bekerja bersama. Tugas kelompok akhirnya selesai tepat waktu. Guru pun memuji kerja sama kelompok Dika." },
+      { key:"3", text:"Pada suatu pagi yang cerah, Dika berangkat ke sekolah bersama adiknya. Mereka berjalan sambil membawa tas dan bekal dari rumah. Di sekolah, Dika bertemu dengan teman-temannya di kelas. Hari itu guru memberi tahu bahwa akan ada kerja kelompok. Dika merasa senang karena suka belajar bersama teman." }
+    ],
+    correctByText: {
+      O: "Pada suatu pagi yang cerah, Dika berangkat ke sekolah bersama adiknya. Mereka berjalan sambil membawa tas dan bekal dari rumah. Di sekolah, Dika bertemu dengan teman-temannya di kelas. Hari itu guru memberi tahu bahwa akan ada kerja kelompok. Dika merasa senang karena suka belajar bersama teman.",
+      K: "Saat kerja kelompok dimulai, kelompok Dika kesulitan membagi tugas. Beberapa teman ingin mengerjakan bagian yang sama. Ada juga teman yang tidak mau bekerja dan hanya diam saja. Hal itu membuat Dika bingung dan sedikit kesal. Waktu mengerjakan tugas semakin sedikit.",
+      R: "Dika mengajak teman-temannya untuk berbicara dengan baik. Ia membagi tugas agar semua mendapat bagian yang adil. Teman-temannya setuju dan mulai bekerja bersama. Tugas kelompok akhirnya selesai tepat waktu. Guru pun memuji kerja sama kelompok Dika."
+    }
+  };
+
+  let currentPage = 1;
+  let rinaAttempts = 0;
+  let dikaAttempts = 0;
+  let rinaCorrect = false;
+  let dikaCorrect = false;
+  let started = false;
+
+  const pages = {
+    1: document.getElementById("page1"),
+    2: document.getElementById("page2"),
+    3: document.getElementById("page3"),
+    4: document.getElementById("page4"),
+    5: document.getElementById("page5"),
+  };
+  const stepEls = {
+    1: document.getElementById("step1"),
+    2: document.getElementById("step2"),
+    3: document.getElementById("step3"),
+    4: document.getElementById("step4"),
+    5: document.getElementById("step5"),
+  };
+  const panelTitle = document.getElementById("panelTitle");
+  const panelSub = document.getElementById("panelSub");
+  const statusText = document.getElementById("statusText");
+  const badgeName = document.getElementById("badgeName");
+
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  const btnMulai = document.getElementById("btnMulai");
+  const namaEl = document.getElementById("nama");
+
+  const contohBankEl = document.getElementById("contohBank");
+  const contohJawabanEl = document.getElementById("contohJawaban");
+
+  const bankRinaEl = document.getElementById("bankRina");
+  const rinaO = document.getElementById("rinaO");
+  const rinaK = document.getElementById("rinaK");
+  const rinaR = document.getElementById("rinaR");
+  const rinaPrevO = document.getElementById("rinaPrevO");
+  const rinaPrevK = document.getElementById("rinaPrevK");
+  const rinaPrevR = document.getElementById("rinaPrevR");
+  const rinaSlotO = document.getElementById("rinaSlotO");
+  const rinaSlotK = document.getElementById("rinaSlotK");
+  const rinaSlotR = document.getElementById("rinaSlotR");
+  const btnCekRina = document.getElementById("btnCekRina");
+  const btnUlangRina = document.getElementById("btnUlangRina");
+  const rinaStatus = document.getElementById("rinaStatus");
+  const attemptRinaEl = document.getElementById("attemptRina");
+  const attemptRinaLocal = document.getElementById("attemptRinaLocal");
+
+  const dikaO = document.getElementById("dikaO");
+  const dikaK = document.getElementById("dikaK");
+  const dikaR = document.getElementById("dikaR");
+  const dikaPrevO = document.getElementById("dikaPrevO");
+  const dikaPrevK = document.getElementById("dikaPrevK");
+  const dikaPrevR = document.getElementById("dikaPrevR");
+  const dikaSlotO = document.getElementById("dikaSlotO");
+  const dikaSlotK = document.getElementById("dikaSlotK");
+  const dikaSlotR = document.getElementById("dikaSlotR");
+  const btnCekDika = document.getElementById("btnCekDika");
+  const btnUlangDika = document.getElementById("btnUlangDika");
+  const dikaStatus = document.getElementById("dikaStatus");
+  const attemptDikaEl = document.getElementById("attemptDika");
+  const attemptDikaLocal = document.getElementById("attemptDikaLocal");
+
+  const btnSimpan = document.getElementById("btnSimpan");
+  const btnDownload = document.getElementById("btnDownload");
+  const saveResultBox = document.getElementById("saveResultBox");
+  const saveResultText = document.getElementById("saveResultText");
+
+  const saveHint = document.getElementById("saveHint");
+  const sumRina = document.getElementById("sumRina");
+  const sumDika = document.getElementById("sumDika");
+  const sumTryRina = document.getElementById("sumTryRina");
+  const sumTryDika = document.getElementById("sumTryDika");
+
+  // INIT
+  renderBank(contohBankEl, contoh.bank);
+  renderContohJawaban();
+  renderBank(bankRinaEl, soalRina.bank);
+  renderBank(document.getElementById("bankDika"), soalDika.bank);
+
+  fillSelect([rinaO,rinaK,rinaR]);
+  fillSelect([dikaO,dikaK,dikaR]);
+
+  wirePreview(rinaO, soalRina.bank, rinaPrevO, () => clearColors([rinaSlotO,rinaSlotK,rinaSlotR]));
+  wirePreview(rinaK, soalRina.bank, rinaPrevK, () => clearColors([rinaSlotO,rinaSlotK,rinaSlotR]));
+  wirePreview(rinaR, soalRina.bank, rinaPrevR, () => clearColors([rinaSlotO,rinaSlotK,rinaSlotR]));
+
+  wirePreview(dikaO, soalDika.bank, dikaPrevO, () => clearColors([dikaSlotO,dikaSlotK,dikaSlotR]));
+  wirePreview(dikaK, soalDika.bank, dikaPrevK, () => clearColors([dikaSlotO,dikaSlotK,dikaSlotR]));
+  wirePreview(dikaR, soalDika.bank, dikaPrevR, () => clearColors([dikaSlotO,dikaSlotK,dikaSlotR]));
+
+  setPage(1);
+  enableSoal(false);
+  syncAttemptsUI();
+
+  // NAV
+  btnPrev.addEventListener("click", () => setPage(Math.max(1, currentPage - 1)));
+  btnNext.addEventListener("click", () => {
+    if (!started) return;
+    if (currentPage === 2) setPage(3);
+    else if (currentPage === 3){
+      if (!rinaCorrect){ statusText.textContent = "Soal 1 belum benar. Cek dulu ya!"; return; }
+      setPage(4);
+    } else if (currentPage === 4){
+      if (!dikaCorrect){ statusText.textContent = "Soal 2 belum benar. Cek dulu ya!"; return; }
+      setPage(5);
+    }
+  });
+
+  // MULAI
+  btnMulai.addEventListener("click", () => {
+    const nm = namaEl.value.trim();
+    if (!nm){
+      statusText.textContent = "Nama belum diisi.";
+      return;
+    }
+    started = true;
+    badgeName.textContent = nm;
+    statusText.textContent = `Halo, ${nm}! Yuk lihat contoh dulu.`;
+    markStepDone(1,true);
+    markStepDone(2,true);
+    enableSoal(true);
+    setPage(2);
+  });
+
+  function enableSoal(on){
+    for (const el of [rinaO,rinaK,rinaR, dikaO,dikaK,dikaR, btnCekRina,btnUlangRina, btnCekDika,btnUlangDika]){
+      el.disabled = !on;
+    }
+  }
+
+  function buildPayload(){
+    return {
+      nama: namaEl.value.trim(),
+      timestamp: new Date().toISOString(),
+      attempts: { rina: rinaAttempts, dika: dikaAttempts },
+      hasil: {
+        rina: { orientasi: rinaO.value, komplikasi: rinaK.value, resolusi: rinaR.value },
+        dika: { orientasi: dikaO.value, komplikasi: dikaK.value, resolusi: dikaR.value },
+      },
+      teks: {
+        rina: {
+          orientasi: (soalRina.bank.find(x=>x.key===rinaO.value)?.text || ""),
+          komplikasi: (soalRina.bank.find(x=>x.key===rinaK.value)?.text || ""),
+          resolusi: (soalRina.bank.find(x=>x.key===rinaR.value)?.text || "")
+        },
+        dika: {
+          orientasi: (soalDika.bank.find(x=>x.key===dikaO.value)?.text || ""),
+          komplikasi: (soalDika.bank.find(x=>x.key===dikaK.value)?.text || ""),
+          resolusi: (soalDika.bank.find(x=>x.key===dikaR.value)?.text || "")
+        }
+      }
+    };
+  }
+
+  // DOWNLOAD PDF
+  function downloadAsPdf(payload){
+    const { jsPDF } = window.jspdf || {};
+    if (!jsPDF){
+      alert("Library PDF belum termuat. Refresh dulu ya (butuh internet saat pertama buka).");
+      return;
+    }
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+    const safeName = (payload.nama || "siswa").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"_");
+    const tsLocal = new Date(payload.timestamp);
+    const tsText = isNaN(tsLocal) ? payload.timestamp : tsLocal.toLocaleString("id-ID");
+    const filename = `Latihan_Narasi_${safeName}.pdf`;
+    const wrap = (text, maxWidth=180) => doc.splitTextToSize(String(text || ""), maxWidth);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("Hasil Latihan Menyusun Paragraf Narasi", 15, 18);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text(`Nama: ${payload.nama}`, 15, 26);
+    doc.text(`Waktu: ${tsText}`, 15, 32);
+    doc.text(`Percobaan - Soal 1 (Rina): ${payload.attempts?.rina ?? "-"} | Soal 2 (Dika): ${payload.attempts?.dika ?? "-"}`, 15, 38);
+
+    const tableRows = [
+      ["Rina", payload.hasil?.rina?.orientasi ?? "", payload.hasil?.rina?.komplikasi ?? "", payload.hasil?.rina?.resolusi ?? ""],
+      ["Dika", payload.hasil?.dika?.orientasi ?? "", payload.hasil?.dika?.komplikasi ?? "", payload.hasil?.dika?.resolusi ?? ""],
+    ];
+
+    doc.autoTable({
+      startY: 44,
+      head: [["Soal", "Orientasi", "Komplikasi", "Resolusi"]],
+      body: tableRows,
+      styles: { font: "helvetica", fontSize: 10 },
+      headStyles: { fillColor: [79,70,229] },
+      margin: { left: 15, right: 15 },
+    });
+
+    let y = doc.lastAutoTable.finalY + 10;
+
+    function sectionTitle(t){
+      if (y + 12 > 285){ doc.addPage(); y = 18; }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(t, 15, y);
+      y += 6;
+      doc.setDrawColor(226,232,240);
+      doc.line(15, y, 195, y);
+      y += 7;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+    }
+
+    function addBlock(label, text){
+      const lines = wrap(text, 180);
+      const needed = (lines.length * 5) + 10;
+      if (y + needed > 285){ doc.addPage(); y = 18; }
+      doc.setFont("helvetica", "bold");
+      doc.text(label, 15, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.text(lines, 15, y);
+      y += (lines.length * 5) + 6;
+    }
+
+    sectionTitle("Soal 1: Rina (Teks Paragraf yang Dipilih)");
+    addBlock("Orientasi", payload.teks?.rina?.orientasi || "-");
+    addBlock("Komplikasi", payload.teks?.rina?.komplikasi || "-");
+    addBlock("Resolusi", payload.teks?.rina?.resolusi || "-");
+
+    sectionTitle("Soal 2: Dika (Teks Paragraf yang Dipilih)");
+    addBlock("Orientasi", payload.teks?.dika?.orientasi || "-");
+    addBlock("Komplikasi", payload.teks?.dika?.komplikasi || "-");
+    addBlock("Resolusi", payload.teks?.dika?.resolusi || "-");
+
+    doc.setFontSize(9);
+    doc.setTextColor(100);
+    doc.text("Dibuat otomatis dari latihan narasi.", 15, 290);
+
+    doc.save(filename);
+  }
+
+  btnDownload.addEventListener("click", () => {
+    if (!rinaCorrect || !dikaCorrect){
+      statusText.textContent = "Selesaikan kedua soal dulu.";
+      return;
+    }
+    downloadAsPdf(buildPayload());
+    statusText.textContent = "PDF berhasil diunduh.";
+  });
+
+  // CEK SOAL
+  btnCekRina.addEventListener("click", () => {
+    if (![rinaO.value,rinaK.value,rinaR.value].every(Boolean)){
+      rinaStatus.textContent = "Lengkapi pilihan dulu.";
+      statusText.textContent = "Masih ada pilihan kosong di Soal 1.";
+      return;
+    }
+    rinaAttempts += 1;
+    syncAttemptsUI();
+
+    const result = checkOne(soalRina, {O: rinaO.value, K: rinaK.value, R: rinaR.value}, soalRina.bank,
+      {slotO: rinaSlotO, slotK: rinaSlotK, slotR: rinaSlotR}
+    );
+    rinaCorrect = result.allCorrect;
+
+    if (rinaCorrect){
+      rinaStatus.innerHTML = `<span class="linkish">Benar!</span> Klik Next untuk lanjut.`;
+      statusText.textContent = "Soal 1 sudah benar.";
+      markStepDone(3,true);
+      sumRina.textContent = "Benar ✅";
+    } else {
+      rinaStatus.textContent = "Masih ada yang salah. Bagian salah berwarna merah.";
+      statusText.textContent = "Soal 1 belum benar. Susun ulang lalu cek lagi.";
+      sumRina.textContent = "Belum";
+    }
+    refreshSaveState();
+    refreshNextState();
+  });
+
+  btnUlangRina.addEventListener("click", () => {
+    rinaO.value=""; rinaK.value=""; rinaR.value="";
+    rinaPrevO.textContent=""; rinaPrevK.textContent=""; rinaPrevR.textContent="";
+    clearColors([rinaSlotO,rinaSlotK,rinaSlotR]);
+    rinaStatus.textContent="";
+    rinaCorrect=false;
+    sumRina.textContent="Belum dicek";
+    saveResultBox.classList.add("hidden");
+    refreshSaveState();
+    refreshNextState();
+    statusText.textContent = "Soal 1 diulang. Susun lagi ya.";
+  });
+
+  btnCekDika.addEventListener("click", () => {
+    if (![dikaO.value,dikaK.value,dikaR.value].every(Boolean)){
+      dikaStatus.textContent = "Lengkapi pilihan dulu.";
+      statusText.textContent = "Masih ada pilihan kosong di Soal 2.";
+      return;
+    }
+    dikaAttempts += 1;
+    syncAttemptsUI();
+
+    const result = checkOne(soalDika, {O: dikaO.value, K: dikaK.value, R: dikaR.value}, soalDika.bank,
+      {slotO: dikaSlotO, slotK: dikaSlotK, slotR: dikaSlotR}
+    );
+    dikaCorrect = result.allCorrect;
+
+    if (dikaCorrect){
+      dikaStatus.innerHTML = `<span class="linkish">Benar!</span> Klik Next untuk simpan / download.`;
+      statusText.textContent = "Soal 2 sudah benar.";
+      markStepDone(4,true);
+      sumDika.textContent = "Benar ✅";
+    } else {
+      dikaStatus.textContent = "Masih ada yang salah. Bagian salah berwarna merah.";
+      statusText.textContent = "Soal 2 belum benar. Susun ulang lalu cek lagi.";
+      sumDika.textContent = "Belum";
+    }
+    refreshSaveState();
+    refreshNextState();
+  });
+
+  btnUlangDika.addEventListener("click", () => {
+    dikaO.value=""; dikaK.value=""; dikaR.value="";
+    dikaPrevO.textContent=""; dikaPrevK.textContent=""; dikaPrevR.textContent="";
+    clearColors([dikaSlotO,dikaSlotK,dikaSlotR]);
+    dikaStatus.textContent="";
+    dikaCorrect=false;
+    sumDika.textContent="Belum dicek";
+    saveResultBox.classList.add("hidden");
+    refreshSaveState();
+    refreshNextState();
+    statusText.textContent = "Soal 2 diulang. Susun lagi ya.";
+  });
+
+  function syncAttemptsUI(){
+    attemptRinaEl.textContent = rinaAttempts;
+    attemptDikaEl.textContent = dikaAttempts;
+    attemptRinaLocal.textContent = rinaAttempts;
+    attemptDikaLocal.textContent = dikaAttempts;
+    sumTryRina.textContent = rinaAttempts;
+    sumTryDika.textContent = dikaAttempts;
+  }
+
+  // SAVE (Drive/Sheet)
+  btnSimpan.addEventListener("click", async () => {
+    if (!rinaCorrect || !dikaCorrect){
+      statusText.textContent = "Selesaikan kedua soal dulu.";
+      return;
+    }
+    const payload = buildPayload();
+
+    if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.includes("PASTE_URL_WEB_APP_DI_SINI")){
+      statusText.textContent = "Link penyimpanan belum diisi oleh guru. Kamu tetap bisa download PDF.";
+      return;
+    }
+
+    btnSimpan.disabled = true;
+    statusText.textContent = "Menyimpan jawaban ke Drive...";
+
+    try{
+      const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(()=> ({}));
+
+      if (res.ok && data && data.ok){
+        statusText.textContent = "Berhasil disimpan ✅";
+        markStepDone(5,true);
+
+        saveResultBox.classList.remove("hidden");
+        let html = `Nama: <b>${escapeHtml(payload.nama)}</b><br/>Waktu: ${escapeHtml(payload.timestamp)}`;
+        if (data.fileUrl){
+          html += `<br/>File di Drive: <a class="linkish" href="${data.fileUrl}" target="_blank" rel="noopener">Buka</a>`;
+        }
+        if (data.sheetUrl){
+          html += `<br/>Rekap (Google Sheet): <a class="linkish" href="${data.sheetUrl}" target="_blank" rel="noopener">Buka</a>`;
+        }
+        saveResultText.innerHTML = html;
+
+      } else {
+        statusText.textContent = "Gagal menyimpan ke Drive. Kamu tetap bisa download PDF.";
+        btnSimpan.disabled = false;
+      }
+    } catch(e){
+      statusText.textContent = "Tidak bisa terhubung untuk menyimpan. Kamu tetap bisa download PDF.";
+      btnSimpan.disabled = false;
+    }
+  });
+
+  // PAGE
+  function setPage(n){
+    currentPage = n;
+    for (const k of Object.keys(pages)){
+      pages[k].classList.toggle("hidden", Number(k) !== n);
+    }
+    for (const k of Object.keys(stepEls)){
+      stepEls[k].classList.toggle("active", Number(k) === n);
+    }
+    btnPrev.disabled = (n === 1);
+
+    const titles = {
+      1: ["1) Masukkan Nama", "Tulis nama, lalu klik Mulai Latihan."],
+      2: ["2) Contoh", "Perhatikan contoh dan urutan jawabannya."],
+      3: ["3) Soal 1", "Susun paragraf, lalu cek jawaban."],
+      4: ["4) Soal 2", "Susun paragraf, lalu cek jawaban."],
+      5: ["5) Simpan", "Klik simpan (guru) atau download PDF (siswa)."]
+    };
+    panelTitle.textContent = titles[n][0];
+    panelSub.textContent = titles[n][1];
+
+    refreshNextState();
+    refreshSaveState();
+  }
+
+  function refreshNextState(){
+    if (!started){ btnNext.disabled = true; return; }
+    if (currentPage === 2) btnNext.disabled = false;
+    else if (currentPage === 3) btnNext.disabled = !rinaCorrect;
+    else if (currentPage === 4) btnNext.disabled = !dikaCorrect;
+    else btnNext.disabled = true;
+  }
+
+  function refreshSaveState(){
+    const okAll = rinaCorrect && dikaCorrect;
+    btnDownload.disabled = !okAll;
+
+    if (okAll){
+      const canSave = !!APPS_SCRIPT_WEB_APP_URL && !APPS_SCRIPT_WEB_APP_URL.includes("PASTE_URL_WEB_APP_DI_SINI");
+      btnSimpan.disabled = !canSave;
+      saveHint.textContent = canSave
+        ? "Klik Simpan untuk mencatat ke Drive/Sheet, atau Download PDF untuk simpan di perangkat."
+        : "Guru perlu mengisi link penyimpanan. Kamu tetap bisa Download PDF.";
+    } else {
+      btnSimpan.disabled = true;
+      saveHint.textContent = "Selesaikan kedua soal terlebih dulu.";
+      saveResultBox.classList.add("hidden");
+    }
+  }
+
+  function markStepDone(stepNum, done){
+    const el = stepEls[stepNum];
+    if (!el) return;
+    el.classList.toggle("done", !!done);
+  }
+
+  // CHECK UTIL
+  function checkOne(soal, chosenKeys, bankArr, slots){
+    const correctKeys = {
+      O: findKeyByText(bankArr, soal.correctByText.O),
+      K: findKeyByText(bankArr, soal.correctByText.K),
+      R: findKeyByText(bankArr, soal.correctByText.R),
+    };
+
+    let ok = 0;
+    if (chosenKeys.O === correctKeys.O){ paint(slots.slotO, "ok-orientasi"); ok++; } else { paint(slots.slotO, "wrong"); }
+    if (chosenKeys.K === correctKeys.K){ paint(slots.slotK, "ok-komplikasi"); ok++; } else { paint(slots.slotK, "wrong"); }
+    if (chosenKeys.R === correctKeys.R){ paint(slots.slotR, "ok-resolusi"); ok++; } else { paint(slots.slotR, "wrong"); }
+
+    return { allCorrect: ok === 3, correctKeys };
+  }
+
+  function findKeyByText(bankArr, text){
+    const item = bankArr.find(x => x.text === text);
+    return item ? item.key : "";
+  }
+
+  function paint(el, cls){
+    el.classList.remove("ok-orientasi","ok-komplikasi","ok-resolusi","wrong");
+    el.classList.add(cls);
+  }
+
+  function clearColors(els){
+    for (const el of els){
+      el.classList.remove("ok-orientasi","ok-komplikasi","ok-resolusi","wrong");
+    }
+  }
+
+  // RENDER UTIL
+  function renderBank(containerEl, bankArr){
+    containerEl.querySelectorAll(".para").forEach(x => x.remove());
+    for (const p of bankArr){
+      const div = document.createElement("div");
+      div.className = "para";
+      div.innerHTML = `
+        <div class="paraHead">
+          <div class="letter">${escapeHtml(p.key)}</div>
+          <div class="muted"><b>Paragraf ${escapeHtml(p.key)}</b></div>
+        </div>
+        <div class="paraText">${escapeHtml(p.text)}</div>
+      `;
+      containerEl.appendChild(div);
+    }
+  }
+
+  function renderContohJawaban(){
+    contohJawabanEl.innerHTML = "";
+    const map = Object.fromEntries(contoh.bank.map(p => [p.key, p.text]));
+    contohJawabanEl.appendChild(makeKeyBox("Orientasi", map[contoh.answer.O], "ok-orientasi"));
+    contohJawabanEl.appendChild(makeKeyBox("Komplikasi", map[contoh.answer.K], "ok-komplikasi"));
+    contohJawabanEl.appendChild(makeKeyBox("Resolusi", map[contoh.answer.R], "ok-resolusi"));
+  }
+
+  function makeKeyBox(title, text, cls){
+    const d = document.createElement("div");
+    d.className = `keyBox ${cls}`;
+    d.innerHTML = `<b>${escapeHtml(title)}</b><div class="divider"></div><div class="paraText">${escapeHtml(text)}</div>`;
+    return d;
+  }
+
+  function fillSelect(selectEls){
+    for (const sel of selectEls){
+      while (sel.options.length > 1) sel.remove(1);
+      for (const label of LABELS){
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = label;
+        sel.appendChild(opt);
+      }
+    }
+  }
+
+  function wirePreview(sel, bankArr, prevEl, onChange){
+    sel.addEventListener("change", () => {
+      const item = bankArr.find(x => x.key === sel.value);
+      prevEl.textContent = item ? item.text : "";
+      onChange();
+
+      if ([rinaO,rinaK,rinaR].includes(sel)){
+        rinaCorrect = false; rinaStatus.textContent = ""; sumRina.textContent = "Belum dicek";
+      }
+      if ([dikaO,dikaK,dikaR].includes(sel)){
+        dikaCorrect = false; dikaStatus.textContent = ""; sumDika.textContent = "Belum dicek";
+      }
+      refreshSaveState();
+      refreshNextState();
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  namaEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") btnMulai.click();
+  });
+</script>
+</body>
+</html>
